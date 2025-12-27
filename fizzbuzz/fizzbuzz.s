@@ -18,6 +18,18 @@ loop:
     cmp rbx, 101
     //if it is equal to 11, then we exit
     je exit
+
+    //first see if div by 2 or 3
+    //make exc our divisor
+    mov ecx, 2
+    //move our number to get divided into rax
+    mov eax, ebx
+    div ecx
+    //remainder is stored in edx, check if 0
+    cmp edx, 0
+    je print_fizz
+
+
     //if we dont exit, then we want to convert our number to ascii and then print
     //call ready_print
     call print_new_line
@@ -26,6 +38,21 @@ loop:
     //increment by 1
     add rbx, 1
     jmp loop
+
+print_fizz:
+    mov rax, 1
+    mov rdi, 1
+    mov rdx, 4
+    lea rsi, [fizz]
+    syscall
+    jmp after_fizz
+
+after_fizz:
+    call print_new_line
+    call number_to_ascii
+    add rbx, 1
+    jmp loop
+
 
 
 print_new_line:
@@ -101,6 +128,8 @@ divide_by_10:
     //jmp loop
 
 
+fizz:
+    .asciz "fizz"
 
 new_line:
     .asciz "\n"
